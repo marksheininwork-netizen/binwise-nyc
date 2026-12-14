@@ -1,0 +1,11 @@
+{
+  "name": "BinWise NYC",
+  "short_name": "BinWise",
+  "description": "Which New York City bin does it go in?",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f8f5",
+  "theme_color": "#0b3d2e",
+  "icons": [{ "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}

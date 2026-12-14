@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BinWise NYC: which bin does it go in?</title>
+  <meta name="description" content="Type any item and BinWise tells you which New York City bin it goes in, how to prep it, and why. Plus a sorting game and a private weekly tracker.">
+  <meta name="theme-color" content="#0b3d2e">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <div class="wrap top-inner">
+      <a class="brand" href="#find" aria-label="BinWise NYC home">
+        <img src="icons/icon.svg" alt="" width="36" height="36">
+        <span>BinWise <b>NYC</b></span>
+      </a>
+      <nav class="tabs" aria-label="Sections">
+        <a href="#find" data-tab="find">Find</a>
+        <a href="#game" data-tab="game">Sort it!</a>
+        <a href="#week" data-tab="week">My week</a>
+        <a href="#guide" data-tab="guide">Bin guide</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <!-- FIND -->
+    <section id="tab-find" class="tab" aria-labelledby="find-title">
+      <div class="hero">
+        <h1 id="find-title">Which bin does it go in?</h1>
+        <p class="lead">Type anything you're about to throw away. BinWise tells you the right New York City bin, how to prep it, and why.</p>
+        <form class="searchbar" role="search" id="search-form">
+          <label for="q" class="sr">Item to look up</label>
+          <span class="search-icon" aria-hidden="true">🔎</span>
+          <input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="Try “pizza box”, “batteries” or “coffee cup”" aria-describedby="search-help" aria-controls="results">
+          <button type="button" id="clear" class="clear" aria-label="Clear search" hidden>×</button>
+        </form>
+        <p id="search-help" class="hint">Typos are fine. Press <kbd>/</kbd> to jump here.</p>
+        <div class="chips" id="popular" aria-label="Popular searches"></div>
+      </div>
+
+      <div id="answer" aria-live="polite"></div>
+      <ul id="results" class="results" aria-label="Other matches"></ul>
+      <div id="noresult" class="noresult" hidden></div>
+    </section>
+
+    <!-- GAME -->
+    <section id="tab-game" class="tab" aria-labelledby="game-title" hidden>
+      <h1 id="game-title">Sort it!</h1>
+      <p class="lead">10 items. Pick the right bin for each one. Most New Yorkers get a few wrong. Can you beat them?</p>
+      <div id="game-root"></div>
+    </section>
+
+    <!-- WEEK -->
+    <section id="tab-week" class="tab" aria-labelledby="week-title" hidden>
+      <h1 id="week-title">My week</h1>
+      <p class="lead">Each time you look something up, tap <b>I sorted it</b>. BinWise adds up how much you kept out of the landfill. It stays on this device only.</p>
+      <div id="week-root"></div>
+    </section>
+
+    <!-- GUIDE -->
+    <section id="tab-guide" class="tab" aria-labelledby="guide-title" hidden>
+      <h1 id="guide-title">Bin guide</h1>
+      <p class="lead">Every item BinWise knows, grouped by where it goes.</p>
+      <div id="guide-root"></div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <p>BinWise NYC follows the city's Department of Sanitation (DSNY) rules as of December 2026. Rules can change, so when in doubt, check
+        <a href="https://www.nyc.gov/site/dsny/index.page" rel="noopener" target="_blank">DSNY</a> or
+        <a href="https://portal.311.nyc.gov/" rel="noopener" target="_blank">311</a>.
+        Not affiliated with the City of New York.</p>
+      <p>No accounts, no ads, no tracking. Works offline after your first visit.</p>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

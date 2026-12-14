@@ -1,8 +1,8 @@
 // Offline support: cache the app's own files, serve them when there's no connection.
-const CACHE = 'binwise-v1';
+const CACHE = 'binwise-v2';
 const FILES = [
   './', 'index.html', 'css/style.css', 'manifest.webmanifest', 'icons/icon.svg',
-  'js/app.js', 'js/bins.js', 'js/items.js', 'js/search.js', 'js/quiz.js', 'js/tracker.js',
+  'js/app.js', 'js/bins.js', 'js/items.js', 'js/search.js', 'js/quiz.js', 'js/tracker.js', 'fonts/inter.woff2', 'fonts/jakarta.woff2',
 ];
 
 self.addEventListener('install', (e) => {

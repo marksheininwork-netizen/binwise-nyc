@@ -26,11 +26,11 @@ NYC made composting mandatory for every household in 2024, so there are now four
 - **Find:** type any item and see the right bin, a prep tip and why. It handles other names, plurals and typos, and when a word is vague, like "box", it shows every kind of box instead of guessing.
 - **Sort it!:** a 10-item game that teaches the bins and reviews what you missed.
 - **My week:** log what you sorted and see your diversion rate, estimated kilograms kept out of landfill, a 7-day chart and a streak. It's private and stays on your device.
-- **Bin guide:** all 130+ items grouped by bin, each with a shareable link.
+- **Bin guide:** all 120+ items grouped by bin, each with a shareable link.
 - It works offline, installs on a phone, and supports dark mode, keyboard use and screen readers.
 
 ## How we built it
-A static website in plain HTML, CSS and JavaScript modules, hosted free on GitHub Pages. There's no framework, no server and no API keys. The item database has 130+ items with the rules from DSNY and NYC 311. The search ranks every item by whole-word matches, prefixes, other names and typo distance (Damerau-Levenshtein), and gives extra weight to the last word of a name, since that's usually what the thing is. A service worker caches the app for offline use. The logic is covered by automated tests that run with Node's built-in test runner.
+A static website in plain HTML, CSS and JavaScript modules, hosted free on GitHub Pages. There's no framework, no server and no API keys. The item database has 120+ items with the rules from DSNY and NYC 311. The search ranks every item by whole-word matches, prefixes, other names and typo distance (Damerau-Levenshtein), and gives extra weight to the last word of a name, since that's usually what the thing is. A service worker caches the app for offline use. The logic is covered by automated tests that run with Node's built-in test runner.
 
 ## Challenges we ran into
 - Vague searches. "Box" could mean a cardboard box, a juice box (blue bin) or a pizza box. We added a confidence check: if no answer clearly wins, the app shows the choices instead of guessing wrong.

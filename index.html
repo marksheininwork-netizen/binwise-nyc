@@ -3,84 +3,158 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>BinWise NYC: which bin does it go in?</title>
-  <meta name="description" content="Type any item and BinWise tells you which New York City bin it goes in, how to prep it, and why. Plus a sorting game and a private weekly tracker.">
-  <meta name="theme-color" content="#0b3d2e">
+  <title>BinWise NYC: know which bin, every time</title>
+  <meta name="description" content="Type any item and BinWise tells you which New York City bin it goes in, how to prep it, and why. Plus a sorting game, a private weekly tracker and a printable fridge sheet.">
+  <meta name="theme-color" content="#065f46">
+  <meta property="og:title" content="BinWise NYC">
+  <meta property="og:description" content="Which NYC bin does it go in? Get the answer in one second.">
   <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
   <link rel="manifest" href="manifest.webmanifest">
+  <link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/jakarta.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
+
   <header class="top">
     <div class="wrap top-inner">
       <a class="brand" href="#find" aria-label="BinWise NYC home">
-        <img src="icons/icon.svg" alt="" width="36" height="36">
-        <span>BinWise <b>NYC</b></span>
+        <img src="icons/icon.svg" alt="" width="34" height="34">
+        <span class="wordmark">BinWise<span class="nyc">NYC</span></span>
       </a>
       <nav class="tabs" aria-label="Sections">
-        <a href="#find" data-tab="find">Find</a>
-        <a href="#game" data-tab="game">Sort it!</a>
-        <a href="#week" data-tab="week">My week</a>
-        <a href="#guide" data-tab="guide">Bin guide</a>
+        <a href="#find" data-tab="find"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg><span>Find</span></a>
+        <a href="#game" data-tab="game"><svg class="i" aria-hidden="true"><use href="#i-game"/></svg><span>Sort it!</span></a>
+        <a href="#week" data-tab="week"><svg class="i" aria-hidden="true"><use href="#i-chart"/></svg><span>My week</span></a>
+        <a href="#guide" data-tab="guide"><svg class="i" aria-hidden="true"><use href="#i-book"/></svg><span>Bin guide</span></a>
       </nav>
     </div>
   </header>
 
-  <main id="main" class="wrap">
+  <main id="main">
     <!-- FIND -->
     <section id="tab-find" class="tab" aria-labelledby="find-title">
       <div class="hero">
-        <h1 id="find-title">Which bin does it go in?</h1>
-        <p class="lead">Type anything you're about to throw away. BinWise tells you the right New York City bin, how to prep it, and why.</p>
-        <form class="searchbar" role="search" id="search-form">
-          <label for="q" class="sr">Item to look up</label>
-          <span class="search-icon" aria-hidden="true">🔎</span>
-          <input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="Try “pizza box”, “batteries” or “coffee cup”" aria-describedby="search-help" aria-controls="results">
-          <button type="button" id="clear" class="clear" aria-label="Clear search" hidden>×</button>
-        </form>
-        <p id="search-help" class="hint">Typos are fine. Press <kbd>/</kbd> to jump here.</p>
-        <div class="chips" id="popular" aria-label="Popular searches"></div>
+        <div class="wrap hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow"><span class="dot"></span> New York City rules · Updated December 2026</p>
+            <h1 id="find-title">Know which bin.<br><span class="grad">Every time.</span></h1>
+            <p class="lead">Type anything you're about to throw away. BinWise gives you the right NYC bin, how to prep it, and why, in about a second.</p>
+
+            <form class="search" role="search" id="search-form" autocomplete="off">
+              <label for="q" class="sr">Item to look up</label>
+              <svg class="i search-ico" aria-hidden="true"><use href="#i-search"/></svg>
+              <input id="q" type="search" spellcheck="false" placeholder="Try “pizza box” or “batteries”" aria-describedby="search-help" aria-controls="results" aria-autocomplete="list">
+              <button type="button" id="clear" class="icon-btn" aria-label="Clear search" hidden><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button>
+              <button type="button" id="mic" class="icon-btn" aria-label="Search by voice" hidden><svg class="i" aria-hidden="true"><use href="#i-mic"/></svg></button>
+              <button type="submit" class="btn primary search-go">Search</button>
+            </form>
+            <p id="search-help" class="hint">Typos are fine · Press <kbd>/</kbd> to search · <kbd>↑</kbd><kbd>↓</kbd> to pick</p>
+            <div class="chips" id="popular" aria-label="Popular searches"></div>
+          </div>
+
+          <aside class="glance" aria-label="NYC bins at a glance">
+            <p class="glance-title">The NYC bins at a glance</p>
+            <ul id="glance"></ul>
+          </aside>
+        </div>
       </div>
 
-      <div id="answer" aria-live="polite"></div>
-      <ul id="results" class="results" aria-label="Other matches"></ul>
-      <div id="noresult" class="noresult" hidden></div>
+      <div class="wrap">
+        <div id="answer" aria-live="polite"></div>
+        <ul id="results" class="results" role="listbox" aria-label="Matches"></ul>
+        <div id="noresult" hidden></div>
+        <div id="recent"></div>
+      </div>
+
+      <div class="wrap below">
+        <div class="stats-strip">
+          <div><b>3.6M</b><span>tons collected curbside in NYC last year</span></div>
+          <div><b>18.5%</b><span>of it was recycled or composted</span></div>
+          <div><b id="item-count">130+</b><span>items BinWise knows</span></div>
+          <div><b>0</b><span>accounts, ads or trackers</span></div>
+        </div>
+        <p class="source">Source: <a href="https://www.nyc.gov/assets/dsny/downloads/resources/statistics/total-annual-collection-diversion/dsny-non-dsny-collections-fy2025.pdf" target="_blank" rel="noopener">DSNY collection and diversion data, fiscal year 2025</a></p>
+
+        <h2 class="section-title">Myths New Yorkers still believe</h2>
+        <div class="myths" id="myths"></div>
+      </div>
     </section>
 
     <!-- GAME -->
-    <section id="tab-game" class="tab" aria-labelledby="game-title" hidden>
-      <h1 id="game-title">Sort it!</h1>
-      <p class="lead">10 items. Pick the right bin for each one. Most New Yorkers get a few wrong. Can you beat them?</p>
+    <section id="tab-game" class="tab wrap page" aria-labelledby="game-title" hidden>
+      <header class="page-head">
+        <h1 id="game-title">Sort it!</h1>
+        <p class="lead">Ten items, five places. Pick the right one for each. Most New Yorkers miss a few. Can you get a perfect round?</p>
+      </header>
       <div id="game-root"></div>
     </section>
 
     <!-- WEEK -->
-    <section id="tab-week" class="tab" aria-labelledby="week-title" hidden>
-      <h1 id="week-title">My week</h1>
-      <p class="lead">Each time you look something up, tap <b>I sorted it</b>. BinWise adds up how much you kept out of the landfill. It stays on this device only.</p>
+    <section id="tab-week" class="tab wrap page" aria-labelledby="week-title" hidden>
+      <header class="page-head">
+        <h1 id="week-title">My week</h1>
+        <p class="lead">Tap <b>I sorted it</b> after a lookup, and BinWise tracks how much you kept out of the landfill. It's stored on this device only.</p>
+      </header>
       <div id="week-root"></div>
     </section>
 
     <!-- GUIDE -->
-    <section id="tab-guide" class="tab" aria-labelledby="guide-title" hidden>
-      <h1 id="guide-title">Bin guide</h1>
-      <p class="lead">Every item BinWise knows, grouped by where it goes.</p>
+    <section id="tab-guide" class="tab wrap page" aria-labelledby="guide-title" hidden>
+      <header class="page-head with-action">
+        <div>
+          <h1 id="guide-title">Bin guide</h1>
+          <p class="lead">Every item BinWise knows, grouped by where it goes. Print it for the fridge.</p>
+        </div>
+        <button type="button" class="btn secondary" id="print"><svg class="i" aria-hidden="true"><use href="#i-print"/></svg>Print fridge sheet</button>
+      </header>
+      <div class="filter">
+        <svg class="i" aria-hidden="true"><use href="#i-filter"/></svg>
+        <label for="guide-filter" class="sr">Filter items</label>
+        <input id="guide-filter" type="search" placeholder="Filter the guide…" autocomplete="off">
+      </div>
       <div id="guide-root"></div>
     </section>
   </main>
 
   <footer class="foot">
-    <div class="wrap">
-      <p>BinWise NYC follows the city's Department of Sanitation (DSNY) rules as of December 2026. Rules can change, so when in doubt, check
-        <a href="https://www.nyc.gov/site/dsny/index.page" rel="noopener" target="_blank">DSNY</a> or
-        <a href="https://portal.311.nyc.gov/" rel="noopener" target="_blank">311</a>.
-        Not affiliated with the City of New York.</p>
-      <p>No accounts, no ads, no tracking. Works offline after your first visit.</p>
+    <div class="wrap foot-grid">
+      <div>
+        <a class="brand small" href="#find"><img src="icons/icon.svg" alt="" width="26" height="26"><span class="wordmark">BinWise<span class="nyc">NYC</span></span></a>
+        <p>Follows NYC Department of Sanitation (DSNY) guidance as of December 2026. Rules can change, so when in doubt, check <a href="https://www.nyc.gov/site/dsny/index.page" target="_blank" rel="noopener">DSNY</a> or <a href="https://portal.311.nyc.gov/" target="_blank" rel="noopener">311</a>.</p>
+      </div>
+      <div>
+        <p><b>Private by design.</b> No accounts, no ads, no tracking. Works offline after your first visit, and can be installed on your phone's home screen.</p>
+        <p>A student project. Not affiliated with the City of New York. <a href="https://github.com/marksheininwork-netizen/binwise-nyc" target="_blank" rel="noopener">Source code</a></p>
+      </div>
     </div>
   </footer>
 
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <!-- Icon set (stroke icons, drawn for this app) -->
+  <svg width="0" height="0" class="sprite" aria-hidden="true">
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></symbol>
+    <symbol id="i-game" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="11" rx="4"/><path d="M8 11v3M6.5 12.5h3"/><circle cx="15.5" cy="12" r="1"/><circle cx="17.5" cy="14" r="1"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M8 7h7"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></symbol>
+    <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 3v12M7 8l5-5 5 5M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></symbol>
+    <symbol id="i-print" viewBox="0 0 24 24"><path d="M7 9V3h10v6M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2"/><rect x="7" y="14" width="10" height="7"/></symbol>
+    <symbol id="i-filter" viewBox="0 0 24 24"><path d="M3 5h18l-7 8v6l-4-2v-4z"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 19c0-8 5-14 15-14 0 10-6 15-13 15"/><path d="M5 19c3-4 6-6 10-8"/></symbol>
+    <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 3c1 4 6 6 6 11a6 6 0 0 1-12 0c0-3 2-4 2-7 2 1 3 3 3 5 1-2 1-6 1-9z"/></symbol>
+    <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H4v1a4 4 0 0 0 4 4M16 6h4v1a4 4 0 0 1-4 4M12 13v4M8 21h8M9 17h6"/></symbol>
+    <symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 3v18M5 21h14M5 8l-3 7a3 3 0 0 0 6 0zM19 8l-3 7a3 3 0 0 0 6 0zM5 8h14"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></symbol>
+    <symbol id="i-retry" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.5-5.8M4 4v5h5"/></symbol>
+  </svg>
+
   <script type="module" src="js/app.js"></script>
 </body>
 </html>

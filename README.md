@@ -19,7 +19,7 @@ BinWise answers in one search, from any phone, with no account.
 - **Find:** type any item and get the right bin, a short prep tip ("rinse it", "take the liner out") and why. It understands other names (*styrofoam*, *k-cup*, *amazon box*), plurals and typos (*piza box*, *cardbord*). When a word is vague, like "box", it lists every kind of box instead of guessing.
 - **Sort it!:** a 10-item game that teaches the bins. Every round mixes all five places, explains each answer, and ends with a review of what you missed.
 - **My week:** tap **I sorted it** after a lookup and BinWise tracks your items, your **diversion rate** (the share kept out of landfill, the same measure NYC uses), an estimated weight, and a daily streak. It's stored only on your device.
-- **Bin guide:** all 130+ items, grouped by bin, each one linkable and shareable.
+- **Bin guide:** all 120+ items, grouped by bin, each one linkable and shareable.
 - **Works offline** after the first visit, installs to a phone home screen, and supports dark mode, keyboard use and screen readers.
 
 ## The problem, in numbers

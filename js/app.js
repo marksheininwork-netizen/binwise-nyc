@@ -1,8 +1,8 @@
-import { BINS, BIN_ORDER } from './bins.js';
-import { ITEMS } from './items.js';
-import { search, normalize, isConfident } from './search.js';
-import { pickRound, grade, misses } from './quiz.js';
-import { lastSevenDays, summarize, streak, perDay, startOfDay } from './tracker.js';
+import { BINS, BIN_ORDER } from './bins.js?v=2';
+import { ITEMS } from './items.js?v=2';
+import { search, normalize, isConfident } from './search.js?v=2';
+import { pickRound, grade, misses } from './quiz.js?v=2';
+import { lastSevenDays, summarize, streak, perDay, startOfDay } from './tracker.js?v=2';
 
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];

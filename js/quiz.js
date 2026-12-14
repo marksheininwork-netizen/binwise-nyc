@@ -1,5 +1,5 @@
 // "Sort it!": a quick game that teaches the bins.
-import { BIN_ORDER } from './bins.js';
+import { BIN_ORDER } from './bins.js?v=2';
 
 // Pick `n` items, spread across every bin, in a shuffled order.
 export function pickRound(items, n = 10, rand = Math.random) {

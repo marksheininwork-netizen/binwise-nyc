@@ -1,5 +1,5 @@
 // "My week": a private log of what you sorted, kept only in this browser.
-import { BINS } from './bins.js';
+import { BINS } from './bins.js?v=2';
 
 export const DAY_MS = 24 * 60 * 60 * 1000;
 
